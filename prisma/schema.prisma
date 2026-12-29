@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../server/src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Conversion {
+  id        Int      @id @default(autoincrement())
+  km        Decimal  @db.Decimal(8, 2)
+  miles     Decimal  @db.Decimal(8, 2)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("conversions")
+}
