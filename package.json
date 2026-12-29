@@ -1,0 +1,57 @@
+{
+  "name": "distance-notes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "generate": "prisma generate",
+    "build:web": "vite build",
+    "build:server": "prisma generate && tsc -p server/tsconfig.build.json",
+    "build": "pnpm run build:server && pnpm run build:web",
+    "start": "pnpm run build && node dist/server/main.js",
+    "dev:web": "vite",
+    "db:reset": "prisma migrate deploy && prisma db execute --file prisma/empty.sql",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "prisma generate && tsc -p server/tsconfig.json && tsc -p web/tsconfig.json && tsc -p tsconfig.json",
+    "test": "prisma generate && vitest run",
+    "test:e2e": "pnpm run build && playwright test",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run test:e2e"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prisma": "7.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@nestjs/testing": "^12.7.6",
+    "@playwright/test": "^1.66.1",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "pg": "^8.23.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

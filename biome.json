@@ -1,0 +1,19 @@
+{
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": {
+    "formatter": { "quoteStyle": "single" },
+    "parser": { "unsafeParameterDecoratorsEnabled": true }
+  },
+  "overrides": [
+    {
+      "includes": ["server/**"],
+      "linter": {
+        "rules": {
+          "correctness": { "useHookAtTopLevel": "off" },
+          "style": { "useImportType": "off" }
+        }
+      }
+    }
+  ]
+}
