@@ -10,7 +10,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
       throw new Error('DATABASE_URL is not set');
     }
     // The driver ignores Prisma's `?schema=` parameter, so it is passed on explicitly.
-    const schema = new URL(connectionString).searchParams.get('schema') ?? undefined;
+    const [, query] = connectionString.split('?');
+    const schema = new URLSearchParams(query).get('schema') ?? undefined;
     super({ adapter: new PrismaPg({ connectionString }, { schema }) });
   }
 

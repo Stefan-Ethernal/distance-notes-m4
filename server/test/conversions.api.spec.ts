@@ -40,6 +40,14 @@ describe('POST /api/conversions', () => {
     expect((await list()).body).toEqual([response.body]);
   });
 
+  it.each([
+    ['12.50', '12.5'],
+    ['007', '7'],
+  ])('answers %s in its plain form %s', async (km, plain) => {
+    expect((await post({ km }).expect(201)).body.km).toBe(plain);
+    expect((await list()).body[0].km).toBe(plain);
+  });
+
   it('keeps the largest accepted value exact', async () => {
     const response = await post({ km: '999999.99' }).expect(201);
     expect(response.body).toMatchObject({ km: '999999.99', miles: '621370.99' });

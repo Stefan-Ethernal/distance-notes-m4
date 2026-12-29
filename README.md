@@ -28,19 +28,19 @@ Use `pnpm db:deploy` instead of `db:reset` to update the schema and keep the dat
 
 ## Layout
 
-| Path | Content |
-| --- | --- |
-| `server/src` | NestJS API; the conversion itself is `conversions/km-to-miles.ts` |
-| `web/src` | React screen |
-| `prisma` | Database schema and migrations |
-| `server/test`, `e2e` | API tests, browser tests |
+| Path                 | Content                                                           |
+| -------------------- | ----------------------------------------------------------------- |
+| `server/src`         | NestJS API; the conversion itself is `conversions/km-to-miles.ts` |
+| `web/src`            | React screen                                                      |
+| `prisma`             | Database schema and migrations                                    |
+| `server/test`, `e2e` | API tests, browser tests                                          |
 
 ## API
 
-| Request | Answer |
-| --- | --- |
+| Request                                       | Answer                                                           |
+| --------------------------------------------- | ---------------------------------------------------------------- |
 | `POST /api/conversions` with `{"km": "12.5"}` | 201 `{"id": 1, "km": "12.5", "miles": "7.77", "createdAt": "…"}` |
-| `GET /api/conversions` | 200, an array of the last 10, newest first |
-| Any error | `{"code", "message"}`; an invalid `km` is 400 `VALIDATION_ERROR` |
+| `GET /api/conversions`                        | 200, an array of the last 10, newest first                       |
+| Any error                                     | `{"code", "message"}`; an invalid `km` is 400 `VALIDATION_ERROR` |
 
 Choices and their reasons are in [DECISIONS.md](DECISIONS.md).

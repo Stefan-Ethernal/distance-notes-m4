@@ -6,7 +6,17 @@ export interface Conversion {
 }
 
 /** An error whose message is written for the person using the screen. */
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    /** True when the server refused the entered value, false when something else failed. */
+    readonly isInvalidInput = false,
+  ) {
+    super(message);
+  }
+}
+
+const TIMEOUT_MS = 10_000;
 
 export function fetchLatest(): Promise<Conversion[]> {
   return call<Conversion[]>('The last conversions could not be loaded.');
@@ -24,13 +34,17 @@ async function call<T>(fallbackMessage: string, init?: RequestInit): Promise<T> 
   let response: Response;
   let body: unknown;
   try {
-    response = await fetch('/api/conversions', init);
+    response = await fetch('/api/conversions', {
+      ...init,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
     body = await response.json();
   } catch {
     throw new ApiError(fallbackMessage);
   }
   if (!response.ok) {
-    throw new ApiError(validationMessage(body) ?? fallbackMessage);
+    const message = validationMessage(body);
+    throw new ApiError(message ?? fallbackMessage, message !== undefined);
   }
   return body as T;
 }
